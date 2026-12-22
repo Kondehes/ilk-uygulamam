@@ -1,0 +1,21 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{font-family:sans-serif;padding:20px}button{display:block;width:100%;padding:14px;margin:8px 0;font-size:18px}</style>
+<div id="ekran"></div>
+<script>
+const sorular=[
+ ["7 x 8 kaç eder?",["54","56","64"],1],
+ ["Türkiye'nin başkenti neresi?",["Ankara","İstanbul","İzmir"],0],
+ ["Suyun formülü nedir?",["CO2","O2","H2O"],2]
+];
+let i=0,puan=0;
+const e=document.getElementById("ekran");
+function goster(){
+  if(i==sorular.length){e.innerHTML="<h2>Puan: "+puan+"/"+i+"</h2><button onclick='i=0;puan=0;goster()'>Tekrar</button>";return}
+  const [s,sec,d]=sorular[i];
+  e.innerHTML="<h2>"+s+"</h2>";
+  sec.forEach((t,n)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>{if(n==d)puan++;i++;goster()};e.appendChild(b)});
+}
+goster();
+</script>
